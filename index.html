@@ -43,15 +43,27 @@ button, input, select { font: inherit; }
 .hero {
   --cool: 0; --intro: 1;
   position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate;
-  background: var(--hot);
+  background: #0e1520;
 }
-.hero::before { content: ""; position: absolute; inset: 0; background: var(--cold); opacity: var(--cool); z-index: -1; }
+.hero__photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.photo--hot { filter: sepia(.55) saturate(1.7) hue-rotate(-14deg) brightness(1.1) contrast(1.04); }
+.photo--cool { filter: saturate(.9) hue-rotate(6deg) brightness(.78) contrast(1.08); opacity: var(--cool); }
+.tint { position: absolute; inset: 0; }
+.tint--hot { background: radial-gradient(circle at 92% 42%, rgb(255 214 140 / 55%), transparent 42%), linear-gradient(rgb(255 70 0 / 30%), rgb(255 51 0 / 22%)); opacity: calc(1 - var(--cool)); }
+.tint--cool { background: radial-gradient(circle at 25% 8%, rgb(190 225 255 / 22%), transparent 40%), linear-gradient(rgb(10 50 160 / 32%), rgb(6 24 80 / 28%)); opacity: var(--cool); }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 42%) 0, rgb(0 0 0 / 12%) 38%, rgb(0 0 0 / 5%) 60%, rgb(0 0 0 / 38%) 100%), linear-gradient(0deg, rgb(0 0 0 / 55%) 0, transparent 42%); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 .fade { opacity: var(--intro); translate: 0 calc((1 - var(--intro)) * -80px); }
 
 .glass { border: 1px solid rgb(255 255 255 / 24%); background: rgb(255 255 255 / 8%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 
-.panel { position: absolute; top: var(--inset); left: var(--inset); z-index: 5; width: clamp(260px, 17vw, 320px); padding: 22px; }
+.panel { position: absolute; top: calc(var(--inset) + 76px); right: var(--inset); z-index: 5; width: clamp(280px, 18vw, 330px); padding: 22px; background: rgb(10 14 22 / 38%); }
+.panel__temp { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.panel .pill { min-width: 118px; font-size: 46px; }
+.panel__status { margin: 0; }
+.panel__status span { display: block; font-size: 11px; font-weight: 300; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.panel__status b { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; line-height: 1.25; }
 .panel__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .panel h2 { margin: 0; font-size: clamp(17px, 1.05vw, 20px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; text-transform: uppercase; }
 .power { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 40%); background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
@@ -89,7 +101,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
 .nav a:hover { background: #f4f4f4; color: #111; }
 .nav a.is-cta { background: #0d0d0d; color: #fff; }
 
-.title { position: absolute; top: 26%; left: 36%; z-index: 2; margin: 0; color: #fff; mix-blend-mode: difference; font-size: clamp(84px, min(9vw, 16svh), 230px); font-weight: 700; letter-spacing: -.07em; line-height: .8; white-space: nowrap; pointer-events: none; }
+.title { position: absolute; top: 26%; left: 36%; z-index: 2; margin: 0; color: #fff; text-shadow: 0 4px 40px rgb(0 0 0 / 35%); font-size: clamp(84px, min(9vw, 16svh), 230px); font-weight: 700; letter-spacing: -.07em; line-height: .8; white-space: nowrap; pointer-events: none; }
 .title span { display: block; }
 .title span:first-child { margin-left: .58em; }
 
@@ -226,6 +238,16 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   .book { grid-template-columns: minmax(0, 1fr); }
   .book__left, .book__right { padding: 32px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
 }
+@media (min-width: 901px) and (max-width: 1150px) {
+  .title { left: 27%; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .callout { display: none; }
+}
+@media (max-width: 900px) {
+  .hero__photo { top: 150px; bottom: auto; height: 62svh; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .photo { object-position: 18% 50%; }
+}
 @media (max-width: 480px) {
   .nav a.hide-sm { display: none; }
 }
@@ -248,11 +270,22 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
 <main>
   <div class="experience" id="home">
     <div class="hero" id="hero">
+      <div class="hero__photo" id="photo" aria-hidden="true">
+        <img class="photo photo--hot" id="photo-img" src="https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=1600&q=72&auto=format" srcset="https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=900&q=70&auto=format 900w, https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=1600&q=72&auto=format 1600w, https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=2400&q=72&auto=format 2400w" sizes="100vw" alt="" fetchpriority="high">
+        <img class="photo photo--cool" src="https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=1600&q=72&auto=format" srcset="https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=900&q=70&auto=format 900w, https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=1600&q=72&auto=format 1600w, https://images.unsplash.com/photo-1634207523205-cf9ef97a31d1?w=2400&q=72&auto=format 2400w" sizes="100vw" alt="">
+        <div class="tint tint--hot"></div>
+        <div class="tint tint--cool"></div>
+        <div class="shade"></div>
+      </div>
       <canvas id="air" aria-hidden="true"></canvas>
       <a class="logo logo--top" href="#home"><i></i>ac website</a>
 
       <section class="panel glass fade" aria-labelledby="try-heading">
         <h2 id="try-heading">Feel the difference</h2>
+        <div class="panel__temp">
+          <div class="pill" id="temp-pill" role="img" aria-label="Demo room temperature 31 degrees"><span id="temp">31</span><small>°C</small></div>
+          <p class="panel__status"><span>Demo room temperature</span><b id="status">Hot room. Tap “Cool this room”.</b></p>
+        </div>
         <button class="cool-btn" id="power" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
           <span id="power-label">Cool this room</span>
@@ -287,13 +320,6 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
 
       <h1 class="title fade"><span>too</span><span>hot?</span><span>sorted.</span></h1>
 
-      <aside class="readout fade" aria-live="off">
-        <div class="readout__row">
-          <svg class="readout__icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
-          <div class="pill" id="temp-pill" role="img" aria-label="Room temperature 31 degrees"><span id="temp">31</span><small>°C</small></div>
-        </div>
-        <p class="readout__cap">Demo room<br>temperature<span class="readout__status" id="status">Hot room. Tap “Cool this room”.</span></p>
-      </aside>
 
       <div class="intro fade">
         <a class="logo" href="#home"><i></i>ac website</a>
@@ -387,7 +413,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
           <p>This is a preview site, so nothing was sent. On the real site we'd call you within one working day.</p>
         </div>
       </form>
-      <div class="foot"><span>ac website · air con, fitted</span><span>Free home survey</span></div>
+      <div class="foot"><span>ac website · air con, fitted</span><span>Photo: Mitchell Luo on Unsplash</span></div>
     </div>
   </section>
 </main>
@@ -490,139 +516,38 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
     wake();
   });
 
-  // ----- bedroom scene -----
+  // ----- photo scene: cold air comes out of the real unit in the photo -----
   const hero = $('hero'), canvas = $('air'), ctx = canvas.getContext('2d');
+  const photoImg = $('photo-img');
+  // where the AC unit sits in the photo, as fractions of the photo (left, right, louvre line)
+  const AC = { u0: .17, u1: .285, v: .135 };
+  const PHOTO_RATIO = 1.5;
   let W = 0, H = 0, dpr = 1, L = null;
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const mobile = W <= 900;
-    if (mobile) {
-      const vh = innerHeight;
-      const uw = Math.min(W * .6, 360), uh = uw * .3;
-      const ww = Math.min(W * .22, 120);
-      const top = document.querySelector('.nav').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 28;
-      L = { mobile, unit: { x: W - 16 - uw, y: top + 10, w: uw, h: uh },
-            win: { x: 16, y: top, w: ww, h: ww * 1.3 }, bed: null, floor: null, vh };
-    } else {
-      const uw = Math.min(W * .3, 520), uh = uw * .3;
-      const floor = H * .9;
-      const bw = W * .26, bh = Math.min(H * .24, bw * .6);
-      const panel = document.querySelector('.panel').getBoundingClientRect();
-      const wx = Math.max(W * .245, panel.right - hero.getBoundingClientRect().left + 28);
-      const winW = Math.max(56, Math.min(W * .095, W * .35 - wx));
-      L = { mobile, unit: { x: W * .42, y: H * .12, w: uw, h: uh },
-            win: { x: wx, y: H * .1, w: winW, h: Math.min(H * .3, winW * 1.45) },
-            bed: { x: W * .42, w: bw, h: bh }, floor };
-    }
+    // map the photo's AC unit onto the screen, following object-fit: cover and object-position
+    const box = photoImg.getBoundingClientRect(), heroBox = hero.getBoundingClientRect();
+    const bw = box.width, bh = box.height;
+    const scale = Math.max(bw / PHOTO_RATIO, bh);
+    const dw = scale * PHOTO_RATIO, dh = scale;
+    const pos = getComputedStyle(photoImg).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const ox = box.left - heroBox.left + (bw - dw) * pos[0];
+    const oy = box.top - heroBox.top + (bh - dh) * pos[1];
+    L = { x0: ox + AC.u0 * dw, x1: ox + AC.u1 * dw, y: oy + AC.v * dh, size: dw / 1600 };
     wake();
   }
   new ResizeObserver(resize).observe(hero);
-
-  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-
-  function drawWindow(c) {
-    const { x, y, w, h } = L.win;
-    ctx.save();
-    // sky: hot afternoon → calm night
-    const g = ctx.createLinearGradient(0, y, 0, y + h);
-    g.addColorStop(0, rgb(mix([255, 214, 110], [18, 34, 92], c)));
-    g.addColorStop(1, rgb(mix([255, 120, 45], [52, 84, 190], c)));
-    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
-    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-    // sun sets as the room cools
-    const sx = x + w * .62, sy = y + h * (.28 + c * .9), sr = w * .2;
-    const glow = ctx.createRadialGradient(sx, sy, sr * .4, sx, sy, sr * 3);
-    glow.addColorStop(0, `rgba(255,245,200,${.9 * (1 - c)})`); glow.addColorStop(1, 'rgba(255,245,200,0)');
-    ctx.fillStyle = glow; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = `rgba(255,248,215,${1 - c * .8})`;
-    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
-    // moon and stars come out
-    if (c > .05) {
-      ctx.fillStyle = `rgba(240,245,255,${c})`;
-      ctx.beginPath(); ctx.arc(x + w * .3, y + h * .26, w * .1, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = rgb(mix([255, 214, 110], [18, 34, 92], c), 1);
-      ctx.beginPath(); ctx.arc(x + w * .35, y + h * .23, w * .09, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = `rgba(255,255,255,${c * .9})`;
-      for (const [px, py] of [[.7, .15], [.82, .4], [.55, .5], [.18, .62], [.75, .7]]) ctx.fillRect(x + w * px, y + h * py, 2, 2);
-    }
-    ctx.restore();
-    // frame, bars and sill
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
-    ctx.strokeRect(x, y, w, h);
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h * .45); ctx.lineTo(x + w, y + h * .45); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.fillRect(x - w * .08, y + h, w * 1.16, Math.max(5, h * .035));
-  }
-
-  function drawSunPatch(c) {
-    if (!L.bed || c > .98) return;
-    const { x, y, w, h } = L.win;
-    ctx.fillStyle = `rgba(255,236,170,${.13 * (1 - c)})`;
-    ctx.beginPath();
-    ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h);
-    ctx.lineTo(x + w + W * .22, L.floor); ctx.lineTo(x + W * .1, L.floor);
-    ctx.closePath(); ctx.fill();
-  }
-
-  function drawBed() {
-    if (!L.bed) return;
-    const { x, w, h } = L.bed, f = L.floor;
-    ctx.save();
-    // floor
-    ctx.fillStyle = 'rgba(0,0,0,.07)'; ctx.fillRect(0, f, W, H - f);
-    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(0, f, W, 2);
-    // shadow
-    ctx.fillStyle = 'rgba(0,0,0,.14)';
-    ctx.beginPath(); ctx.ellipse(x + w / 2, f, w * .56, h * .06, 0, 0, Math.PI * 2); ctx.fill();
-    // headboard
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(x, f - h, w * .07, h);
-    // base + legs
-    ctx.fillStyle = 'rgba(255,255,255,.4)';
-    ctx.fillRect(x, f - h * .34, w, h * .22);
-    ctx.fillRect(x + w * .02, f - h * .12, w * .03, h * .12); ctx.fillRect(x + w * .95, f - h * .12, w * .03, h * .12);
-    // mattress
-    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(x + w * .02, f - h * .52, w * .98, h * .18);
-    // duvet
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.roundRect(x + w * .3, f - h * .6, w * .72, h * .34, h * .04); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,.06)'; ctx.fillRect(x + w * .3, f - h * .6, w * .72, h * .05);
-    // pillows
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.roundRect(x + w * .08, f - h * .7, w * .2, h * .18, h * .07); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.85)';
-    ctx.beginPath(); ctx.roundRect(x + w * .12, f - h * .78, w * .17, h * .16, h * .07); ctx.fill();
-    ctx.restore();
-  }
+  photoImg.addEventListener('load', resize);
 
   const parts = [];
   function spawn(n) {
-    const u = L.unit;
     for (let i = 0; i < n; i++) {
-      const x = u.x + u.w * (.08 + Math.random() * .84);
-      parts.push({ x, y: u.y + u.h * .92, vx: -(.15 + Math.random() * .35), vy: .55 + Math.random() * .45, life: 0, max: 1.4 + Math.random() * 1.6, v: .7 + Math.random() * .6 });
+      const x = L.x0 + (L.x1 - L.x0) * (.05 + Math.random() * .9);
+      parts.push({ x, y: L.y, vx: .1 + Math.random() * .25, vy: .5 + Math.random() * .45, life: 0, max: 1.2 + Math.random() * 1.4, v: .7 + Math.random() * .6 });
     }
-  }
-  function drawUnit(louver) {
-    const { x, y, w, h } = L.unit;
-    ctx.save();
-    ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
-    ctx.beginPath(); ctx.roundRect(x, y, w, h, h * .18); ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.fillStyle = '#ececea';
-    ctx.fillRect(x + w * .03, y + h * .62, w * .94, h * .06);
-    ctx.fillStyle = '#d8d8d4';
-    ctx.beginPath(); ctx.roundRect(x + w * .05, y + h * .74 + louver * h * .05, w * .9, h * .1, h * .05); ctx.fill();
-    ctx.fillStyle = sim.on ? '#1fc46b' : '#c8c8c4';
-    ctx.beginPath(); ctx.arc(x + w * .9, y + h * .3, Math.max(3, h * .035), 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#9a9a96';
-    ctx.font = `600 ${Math.max(9, h * .1)}px Manrope, sans-serif`;
-    ctx.fillText('ac website', x + w * .05, y + h * .32);
-    ctx.restore();
   }
 
   // how far the room has cooled, 0 = hot, 1 = at the set temperature
@@ -647,28 +572,24 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
     const blowing = sim.on && !reduced && sim.held < 6;
 
     ctx.clearRect(0, 0, W, H);
-    drawSunPatch(c);
-    drawWindow(c);
-    drawBed();
     if (blowing) {
       budget += dt * (40 + sim.fan * 55);
       const n = Math.floor(budget); budget -= n; spawn(n);
     }
-    const speed = 120 + sim.fan * 90;
+    const speed = (90 + sim.fan * 70) * Math.max(.6, L.size);
     ctx.lineCap = 'round';
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
       p.life += dt;
       if (p.life > p.max || p.y > H + 20) { parts.splice(i, 1); continue; }
       p.x += p.vx * speed * p.v * dt; p.y += p.vy * speed * p.v * dt;
-      p.vx -= dt * .05;
-      const a = Math.min(1, p.life * 4) * (1 - p.life / p.max) * .55;
-      const len = 10 + sim.fan * 8;
-      ctx.strokeStyle = `rgba(220,240,255,${a})`;
-      ctx.lineWidth = 1.2 + p.v;
+      p.vx += dt * .04;
+      const a = Math.min(1, p.life * 3) * (1 - p.life / p.max) * .4;
+      const len = 14 + sim.fan * 10;
+      ctx.strokeStyle = `rgba(225,242,255,${a})`;
+      ctx.lineWidth = .8 + p.v * 1.2;
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * len, p.y - p.vy * len); ctx.stroke();
     }
-    drawUnit(louver);
 
     uiTimer += dt;
     if (uiTimer > .1) { uiTimer = 0; updateUI(); }
