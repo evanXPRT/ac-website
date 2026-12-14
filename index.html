@@ -301,12 +301,12 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
         <p>Make your bedroom somewhere you look forward to at night. Home air conditioning, supplied and fitted. Pick a unit, book a free survey, and we do the rest.</p>
       </div>
 
-      <aside class="callout fade" aria-label="Fitted in one day">
-        <div class="callout__frame"><div class="callout__box"><div><b>1</b><span>day to fit</span></div></div></div>
+      <aside class="callout fade" aria-label="Free survey">
+        <div class="callout__frame"><div class="callout__box"><div><b>£0</b><span>home survey</span></div></div></div>
         <div class="barcode" aria-hidden="true">
           <div>ACWEBSITEAIRCON</div>
           <div class="split"><span>COOL</span><span>QUIET</span><span>FAST</span></div>
-          <div class="short">FITTEDINONEDAY</div>
+          <div class="short">FREESURVEY</div>
         </div>
         <p>Summer nights. Sorted.<br>Fixed price before we start.<br>No mess left behind.</p>
       </aside>
@@ -319,7 +319,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
     <div class="prices__sheet">
       <p class="eyebrow">Three choices. All fitted.</p>
       <h2 id="prices-heading">Pick your<br>air con</h2>
-      <p class="prices__lede">Every price includes the unit, fitting, and up to 3 metres of pipe. Not sure? Most people pick Advanced.</p>
+      <p class="prices__lede">Guide prices include the unit and standard fitting. Not sure which? Pick “Help me choose” when you book.</p>
 
       <div class="tiers" id="tiers"></div>
 
@@ -332,7 +332,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
     <ol>
       <li><b>1</b><h3>Pick a unit</h3><p>Budget, Advanced or Luxury. All three cool and heat.</p></li>
       <li><b>2</b><h3>Free survey</h3><p>We visit, check the wall and power, and give you a fixed price.</p></li>
-      <li><b>3</b><h3>We fit it</h3><p>One engineer, one day. We test it, show you the app, and clean up.</p></li>
+      <li><b>3</b><h3>We fit it</h3><p>We fit it, test it, show you the app, and clean up.</p></li>
     </ol>
   </section>
 
@@ -381,13 +381,13 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
           <input id="postcode" autocomplete="postal-code" placeholder="SW1A 1AA" maxlength="10" required>
         </div>
         <button class="btn" type="submit" id="submit"><span id="submit-label">Request my free survey</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
-        <p class="fine">Nothing to pay now. You pay after it's fitted and working.</p>
+        <p class="fine">Nothing to pay now. The survey is free.</p>
         <div class="done" id="done" hidden role="status">
           <h4>Got it, <span id="done-name"></span>.</h4>
           <p>This is a preview site, so nothing was sent. On the real site we'd call you within one working day.</p>
         </div>
       </form>
-      <div class="foot"><span>ac website · air con, fitted</span><span>Fitted in one day</span></div>
+      <div class="foot"><span>ac website · air con, fitted</span><span>Free home survey</span></div>
     </div>
   </section>
 </main>
@@ -395,15 +395,15 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
 <script>
 (() => {
   const TIERS = [
-    { id: 'budget', level: 'Budget', brand: 'Midea', model: 'Xtreme Save 2.6 kW', origin: 'Chinese brand · world’s biggest AC maker',
+    { id: 'budget', level: 'Budget', brand: 'Midea', model: 'Xtreme Save 2.6 kW', origin: 'Chinese brand',
       forWho: 'Bedrooms and small rooms. Does the job, costs the least.', price: 1195,
-      rows: [['Cools & heats', 'Yes'], ['Energy rating', 'A++'], ['Phone app', 'Wi-Fi'], ['Our warranty', '3 years']] },
-    { id: 'advanced', level: 'Advanced', brand: 'Haier', model: 'Flexis Plus 2.6 kW', origin: 'Chinese brand · best seller in the UK',
-      forWho: 'Living rooms and home offices. Quieter, cleaner air, cheaper to run.', price: 1595, popular: true,
-      rows: [['Cools & heats', 'Yes'], ['Energy rating', 'A+++'], ['Clean air', 'UV-C self-clean'], ['Our warranty', '5 years']] },
-    { id: 'luxury', level: 'Luxury', brand: 'Daikin', model: 'Emura 3 2.5 kW', origin: 'Japanese brand · design award winner',
-      forWho: 'Rooms where looks matter. Whisper quiet, in white, silver or black.', price: 2495,
-      rows: [['Cools & heats', 'Yes'], ['Energy rating', 'A+++'], ['Finish', '3 colours'], ['Our warranty', '7 years']] },
+      rows: [['Cools & heats', 'Yes'], ['Phone app', 'Wi-Fi'], ['Fitting', 'Included']] },
+    { id: 'advanced', level: 'Advanced', brand: 'Haier', model: 'Flexis Plus 2.6 kW', origin: 'Chinese brand',
+      forWho: 'Living rooms and home offices. A step up in features.', price: 1595, popular: true,
+      rows: [['Cools & heats', 'Yes'], ['Phone app', 'Wi-Fi'], ['Fitting', 'Included']] },
+    { id: 'luxury', level: 'Luxury', brand: 'Daikin', model: 'Emura 3 2.5 kW', origin: 'Japanese brand',
+      forWho: 'Rooms where looks matter. A design-led unit.', price: 2495,
+      rows: [['Cools & heats', 'Yes'], ['Phone app', 'Wi-Fi'], ['Fitting', 'Included']] },
   ];
   const money = n => '£' + n.toLocaleString('en-GB');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -413,7 +413,6 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>';
   $('tiers').innerHTML = TIERS.map(t => `
     <article class="tier${t.popular ? ' is-popular' : ''}">
-      ${t.popular ? '<span class="tier__tag">Most popular</span>' : ''}
       <p class="tier__level">${t.level}</p>
       <h3 class="tier__brand">${t.brand}</h3>
       <p class="tier__model">${t.model}</p>
