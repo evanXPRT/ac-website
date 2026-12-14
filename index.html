@@ -59,6 +59,21 @@ button, input, select { font: inherit; }
 .power[aria-pressed="false"] { background: transparent; color: #fff; }
 .power[aria-pressed="false"] .power__dot { background: rgb(255 255 255 / 50%); }
 .controls { display: grid; gap: 12px; }
+.panel > h2 { margin-bottom: 14px; }
+.cool-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-bottom: 16px; padding: 10px 14px; border: 0; background: #fff; color: var(--ink); font-size: 15px; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; cursor: pointer; }
+.cool-btn svg { width: 18px; height: 18px; color: var(--cold); }
+.cool-btn::after { content: ""; position: absolute; inset: -4px; border: 2px solid #fff; opacity: 0; animation: nudge 2.2s ease-out infinite; pointer-events: none; }
+@keyframes nudge { 0% { opacity: .9; inset: -2px; } 100% { opacity: 0; inset: -12px; } }
+.cool-btn[aria-pressed="true"] { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / 60%); }
+.cool-btn[aria-pressed="true"] svg { color: #fff; }
+.cool-btn[aria-pressed="true"]::after { animation: none; }
+.more summary { display: flex; justify-content: space-between; align-items: center; min-height: 32px; font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; opacity: .85; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-size: 18px; font-weight: 300; }
+.more[open] summary::after { content: "−"; }
+.more .controls { padding-top: 8px; }
+.panel__note { margin: 12px 0 0; font-size: 11px; font-weight: 300; opacity: .75; }
+.summary__note { margin: 12px 0 0; font-size: 13px; opacity: .8; }
 .ctl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 300; line-height: 20px; }
 .ctl output { font-variant-numeric: tabular-nums; opacity: .8; }
 input[type=range] { --p: 50%; width: 100%; height: 24px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
@@ -193,12 +208,12 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   .nav a { flex: 1; justify-content: center; min-height: 44px; font-size: 14px; padding: 0 8px; }
   .logo--top { display: inline-flex; order: -1; min-height: 44px; margin: 0; position: relative; z-index: 5; }
   .intro .logo { display: none; }
-  .title { order: 1; margin-top: 30svh; font-size: clamp(64px, 19vw, 140px); line-height: .83; }
+  .title { order: 1; margin-top: max(200px, 26svh); font-size: clamp(64px, 19vw, 140px); line-height: .83; }
   .title span:first-child { margin-left: 0; }
-  .readout { order: 2; }
+  .readout { order: 3; }
   .pill { font-size: 48px; min-width: 130px; }
   .readout__cap { margin-left: 0; }
-  .panel { order: 3; padding: 18px; }
+  .panel { order: 2; padding: 18px; }
   .intro { order: 4; }
   .intro h2 span:first-child { padding-left: 0; }
   .intro h2 span { white-space: normal; }
@@ -219,12 +234,12 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   input[type=range] { height: 44px; }
   input[type=range]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -10px; }
   input[type=range]::-moz-range-thumb { width: 22px; height: 22px; }
-  .power { min-height: 44px; padding: 8px 14px; }
+  .more summary { min-height: 44px; }
   .ctl label { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
@@ -237,24 +252,31 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
       <a class="logo logo--top" href="#home"><i></i>ac website</a>
 
       <section class="panel glass fade" aria-labelledby="try-heading">
-        <div class="panel__head">
-          <h2 id="try-heading">Try it</h2>
-          <button class="power" id="power" type="button" aria-pressed="true"><span class="power__dot"></span><span id="power-label">On</span></button>
-        </div>
+        <h2 id="try-heading">Feel the difference</h2>
+        <button class="cool-btn" id="power" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
+          <span id="power-label">Cool this room</span>
+        </button>
         <div class="controls">
           <div class="ctl">
             <label for="target">Set temperature <output for="target" id="target-out">20°C</output></label>
             <input type="range" id="target" min="16" max="26" value="20">
           </div>
-          <div class="ctl">
-            <label for="fan">Fan speed <output for="fan" id="fan-out">Medium</output></label>
-            <input type="range" id="fan" min="1" max="3" value="2">
-          </div>
-          <div class="ctl">
-            <label for="room">Room size <output for="room" id="room-out">20 m²</output></label>
-            <input type="range" id="room" min="10" max="40" step="5" value="20">
-          </div>
+          <details class="more">
+            <summary>Adjust the demo</summary>
+            <div class="controls">
+              <div class="ctl">
+                <label for="fan">Fan speed <output for="fan" id="fan-out">Medium</output></label>
+                <input type="range" id="fan" min="1" max="3" value="2">
+              </div>
+              <div class="ctl">
+                <label for="room">Room size <output for="room" id="room-out">20 m²</output></label>
+                <input type="range" id="room" min="10" max="40" step="5" value="20">
+              </div>
+            </div>
+          </details>
         </div>
+        <p class="panel__note">Illustration only. Real cooling time varies.</p>
       </section>
 
       <nav class="nav fade" aria-label="Main">
@@ -270,13 +292,13 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
           <svg class="readout__icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
           <div class="pill" id="temp-pill" role="img" aria-label="Room temperature 31 degrees"><span id="temp">31</span><small>°C</small></div>
         </div>
-        <p class="readout__cap">Room<br>temperature<span class="readout__status" id="status">Cooling…</span></p>
+        <p class="readout__cap">Demo room<br>temperature<span class="readout__status" id="status">Hot room. Tap “Cool this room”.</span></p>
       </aside>
 
       <div class="intro fade">
         <a class="logo" href="#home"><i></i>ac website</a>
         <h2><span>We sell it.</span><span>We fit it.</span><span>You chill.</span></h2>
-        <p>Air conditioning for your home, supplied and fitted by our own engineers. Pick one of three units, book a free survey, and we fit it in one day.</p>
+        <p>Make your bedroom somewhere you look forward to at night. Home air conditioning, supplied and fitted. Pick a unit, book a free survey, and we do the rest.</p>
       </div>
 
       <aside class="callout fade" aria-label="Fitted in one day">
@@ -286,7 +308,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
           <div class="split"><span>COOL</span><span>QUIET</span><span>FAST</span></div>
           <div class="short">FITTEDINONEDAY</div>
         </div>
-        <p>F-Gas certified engineers.<br>Fixed price before we start.<br>No mess left behind.</p>
+        <p>Summer nights. Sorted.<br>Fixed price before we start.<br>No mess left behind.</p>
       </aside>
 
       <div class="scroll-hint">Scroll for prices ↓</div>
@@ -317,8 +339,8 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   <section class="book" id="book" aria-labelledby="book-heading">
     <div class="book__left">
       <p class="eyebrow">Book your free survey</p>
-      <h2 id="book-heading">Your<br>order</h2>
-      <p>Check your choice, add your details, and we'll call you to pick a survey date.</p>
+      <h2 id="book-heading">Your cooler<br>home starts<br>here</h2>
+      <p>Pick a unit, or let us help you choose. We'll call you to book a free survey.</p>
       <dl class="summary">
         <div><dt>Unit</dt><dd id="sum-unit">Haier Flexis Plus</dd></div>
         <div><dt>Price per room (fitted)</dt><dd id="sum-each">£1,595</dd></div>
@@ -326,12 +348,13 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
         <div><dt>Survey</dt><dd>Free</dd></div>
         <div class="total"><dt>Guide total</dt><dd id="sum-total">£1,595</dd></div>
       </dl>
+      <p class="summary__note">Guide price only. You get a fixed price after the free survey.</p>
       <div class="receipt" aria-hidden="true">ACWEBSITE<small>AIR CONDITIONING · SUPPLIED AND FITTED</small></div>
     </div>
 
     <div class="book__right">
-      <h3>Book survey</h3>
-      <p>Four details. That's it.</p>
+      <h3>Request a survey</h3>
+      <p>Tell us a little about your home.</p>
       <form id="form" novalidate>
         <div class="field">
           <label for="unit">Which unit?</label>
@@ -357,7 +380,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
           <label for="postcode">Postcode</label>
           <input id="postcode" autocomplete="postal-code" placeholder="SW1A 1AA" maxlength="10" required>
         </div>
-        <button class="btn" type="submit" id="submit"><span id="submit-label">Book free survey — £1,595</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
+        <button class="btn" type="submit" id="submit"><span id="submit-label">Request my free survey</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
         <p class="fine">Nothing to pay now. You pay after it's fitted and working.</p>
         <div class="done" id="done" hidden role="status">
           <h4>Got it, <span id="done-name"></span>.</h4>
@@ -404,18 +427,23 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
 
   // ----- booking -----
   const unit = $('unit');
-  unit.innerHTML = TIERS.map(t => `<option value="${t.id}">${t.level} — ${t.brand} ${t.model.replace(/ \d.*$/, '')} (${money(t.price)})</option>`).join('');
+  unit.innerHTML = TIERS.map(t => `<option value="${t.id}">${t.level} — ${t.brand} ${t.model.replace(/ \d.*$/, '')} (${money(t.price)})</option>`).join('')
+    + '<option value="help">Not sure — help me choose</option>';
   unit.value = 'advanced';
   let rooms = 1;
   function refresh() {
     const t = TIERS.find(x => x.id === unit.value);
-    const total = t.price * rooms;
-    $('sum-unit').textContent = `${t.brand} ${t.model.replace(/ \d.*$/, '')}`;
-    $('sum-each').textContent = money(t.price);
     $('sum-rooms').textContent = rooms;
-    $('sum-total').textContent = money(total);
     $('rooms').textContent = rooms;
-    $('submit-label').textContent = `Book free survey — ${money(total)}`;
+    if (t) {
+      $('sum-unit').textContent = `${t.brand} ${t.model.replace(/ \d.*$/, '')}`;
+      $('sum-each').textContent = money(t.price);
+      $('sum-total').textContent = money(t.price * rooms);
+    } else {
+      $('sum-unit').textContent = 'We’ll help you choose';
+      $('sum-each').textContent = 'From ' + money(TIERS[0].price);
+      $('sum-total').textContent = 'At survey';
+    }
     $('minus').disabled = rooms <= 1;
     $('plus').disabled = rooms >= 6;
   }
@@ -438,10 +466,11 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   });
   refresh();
 
-  // ----- sliders -----
+  // ----- demo controls -----
   const fanNames = ['', 'Low', 'Medium', 'High'];
   function paint(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
-  const sim = { target: 20, fan: 2, room: 20, on: true, temp: 31 };
+  const OUTSIDE = 31;
+  const sim = { target: 20, fan: 2, room: 20, on: false, temp: OUTSIDE, held: 0 };
   for (const el of document.querySelectorAll('input[type=range]')) {
     paint(el);
     el.addEventListener('input', () => {
@@ -450,54 +479,145 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
       $('target-out').textContent = sim.target + '°C';
       $('fan-out').textContent = fanNames[sim.fan];
       $('room-out').textContent = sim.room + ' m²';
+      sim.held = 0;
       wake();
     });
   }
   $('power').addEventListener('click', () => {
     sim.on = !sim.on;
+    sim.held = 0;
     $('power').setAttribute('aria-pressed', sim.on);
-    $('power-label').textContent = sim.on ? 'On' : 'Off';
+    $('power-label').textContent = sim.on ? 'Turn it off' : 'Cool this room';
     wake();
   });
 
-  // ----- air canvas -----
+  // ----- bedroom scene -----
   const hero = $('hero'), canvas = $('air'), ctx = canvas.getContext('2d');
-  let W = 0, H = 0, dpr = 1, unitBox = null;
+  let W = 0, H = 0, dpr = 1, L = null;
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const mobile = W <= 900;
-    const uw = mobile ? Math.min(W * .78, 420) : Math.min(W * .34, 560);
-    const uh = uw * .3;
-    unitBox = { x: mobile ? (W - uw) / 2 : W * .42, y: mobile ? Math.max(110, H * .13) : H * .1, w: uw, h: uh };
+    if (mobile) {
+      const vh = innerHeight;
+      const uw = Math.min(W * .6, 360), uh = uw * .3;
+      const ww = Math.min(W * .22, 120);
+      const top = document.querySelector('.nav').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 28;
+      L = { mobile, unit: { x: W - 16 - uw, y: top + 10, w: uw, h: uh },
+            win: { x: 16, y: top, w: ww, h: ww * 1.3 }, bed: null, floor: null, vh };
+    } else {
+      const uw = Math.min(W * .3, 520), uh = uw * .3;
+      const floor = H * .9;
+      const bw = W * .26, bh = Math.min(H * .24, bw * .6);
+      const panel = document.querySelector('.panel').getBoundingClientRect();
+      const wx = Math.max(W * .245, panel.right - hero.getBoundingClientRect().left + 28);
+      const winW = Math.max(56, Math.min(W * .095, W * .35 - wx));
+      L = { mobile, unit: { x: W * .42, y: H * .12, w: uw, h: uh },
+            win: { x: wx, y: H * .1, w: winW, h: Math.min(H * .3, winW * 1.45) },
+            bed: { x: W * .42, w: bw, h: bh }, floor };
+    }
     wake();
   }
   new ResizeObserver(resize).observe(hero);
 
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  function drawWindow(c) {
+    const { x, y, w, h } = L.win;
+    ctx.save();
+    // sky: hot afternoon → calm night
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, rgb(mix([255, 214, 110], [18, 34, 92], c)));
+    g.addColorStop(1, rgb(mix([255, 120, 45], [52, 84, 190], c)));
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    // sun sets as the room cools
+    const sx = x + w * .62, sy = y + h * (.28 + c * .9), sr = w * .2;
+    const glow = ctx.createRadialGradient(sx, sy, sr * .4, sx, sy, sr * 3);
+    glow.addColorStop(0, `rgba(255,245,200,${.9 * (1 - c)})`); glow.addColorStop(1, 'rgba(255,245,200,0)');
+    ctx.fillStyle = glow; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = `rgba(255,248,215,${1 - c * .8})`;
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    // moon and stars come out
+    if (c > .05) {
+      ctx.fillStyle = `rgba(240,245,255,${c})`;
+      ctx.beginPath(); ctx.arc(x + w * .3, y + h * .26, w * .1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rgb(mix([255, 214, 110], [18, 34, 92], c), 1);
+      ctx.beginPath(); ctx.arc(x + w * .35, y + h * .23, w * .09, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(255,255,255,${c * .9})`;
+      for (const [px, py] of [[.7, .15], [.82, .4], [.55, .5], [.18, .62], [.75, .7]]) ctx.fillRect(x + w * px, y + h * py, 2, 2);
+    }
+    ctx.restore();
+    // frame, bars and sill
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
+    ctx.strokeRect(x, y, w, h);
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h * .45); ctx.lineTo(x + w, y + h * .45); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - w * .08, y + h, w * 1.16, Math.max(5, h * .035));
+  }
+
+  function drawSunPatch(c) {
+    if (!L.bed || c > .98) return;
+    const { x, y, w, h } = L.win;
+    ctx.fillStyle = `rgba(255,236,170,${.13 * (1 - c)})`;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x + w + W * .22, L.floor); ctx.lineTo(x + W * .1, L.floor);
+    ctx.closePath(); ctx.fill();
+  }
+
+  function drawBed() {
+    if (!L.bed) return;
+    const { x, w, h } = L.bed, f = L.floor;
+    ctx.save();
+    // floor
+    ctx.fillStyle = 'rgba(0,0,0,.07)'; ctx.fillRect(0, f, W, H - f);
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(0, f, W, 2);
+    // shadow
+    ctx.fillStyle = 'rgba(0,0,0,.14)';
+    ctx.beginPath(); ctx.ellipse(x + w / 2, f, w * .56, h * .06, 0, 0, Math.PI * 2); ctx.fill();
+    // headboard
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(x, f - h, w * .07, h);
+    // base + legs
+    ctx.fillStyle = 'rgba(255,255,255,.4)';
+    ctx.fillRect(x, f - h * .34, w, h * .22);
+    ctx.fillRect(x + w * .02, f - h * .12, w * .03, h * .12); ctx.fillRect(x + w * .95, f - h * .12, w * .03, h * .12);
+    // mattress
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(x + w * .02, f - h * .52, w * .98, h * .18);
+    // duvet
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(x + w * .3, f - h * .6, w * .72, h * .34, h * .04); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.06)'; ctx.fillRect(x + w * .3, f - h * .6, w * .72, h * .05);
+    // pillows
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(x + w * .08, f - h * .7, w * .2, h * .18, h * .07); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.roundRect(x + w * .12, f - h * .78, w * .17, h * .16, h * .07); ctx.fill();
+    ctx.restore();
+  }
+
   const parts = [];
   function spawn(n) {
-    const u = unitBox;
+    const u = L.unit;
     for (let i = 0; i < n; i++) {
       const x = u.x + u.w * (.08 + Math.random() * .84);
       parts.push({ x, y: u.y + u.h * .92, vx: -(.15 + Math.random() * .35), vy: .55 + Math.random() * .45, life: 0, max: 1.4 + Math.random() * 1.6, v: .7 + Math.random() * .6 });
     }
   }
   function drawUnit(louver) {
-    const { x, y, w, h } = unitBox;
+    const { x, y, w, h } = L.unit;
     ctx.save();
     ctx.fillStyle = '#ffffff';
     ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
     ctx.beginPath(); ctx.roundRect(x, y, w, h, h * .18); ctx.fill();
     ctx.shadowColor = 'transparent';
-    // face line
     ctx.fillStyle = '#ececea';
     ctx.fillRect(x + w * .03, y + h * .62, w * .94, h * .06);
-    // louver
     ctx.fillStyle = '#d8d8d4';
     ctx.beginPath(); ctx.roundRect(x + w * .05, y + h * .74 + louver * h * .05, w * .9, h * .1, h * .05); ctx.fill();
-    // display
     ctx.fillStyle = sim.on ? '#1fc46b' : '#c8c8c4';
     ctx.beginPath(); ctx.arc(x + w * .9, y + h * .3, Math.max(3, h * .035), 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#9a9a96';
@@ -506,23 +626,32 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
     ctx.restore();
   }
 
+  // how far the room has cooled, 0 = hot, 1 = at the set temperature
+  const comfort = () => Math.max(0, Math.min(1, (OUTSIDE - sim.temp) / Math.max(1, OUTSIDE - sim.target)));
+
   let last = performance.now(), budget = 0, raf = 0, uiTimer = 0, louver = 0, visible = true;
   function frame(now) {
     raf = 0;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    // temperature model: cools towards target when on, drifts back to 31 when off
-    const outside = 31;
+    if (!L) return;
     if (sim.on) {
       const rate = (.35 + sim.fan * .3) * (20 / sim.room);
-      sim.temp += (sim.target - sim.temp) * (1 - Math.exp(-dt * rate * .18));
-      if (Math.abs(sim.temp - sim.target) < .05) sim.temp = sim.target;
+      sim.temp += (sim.target - sim.temp) * (1 - Math.exp(-dt * rate * .45));
+      if (Math.abs(sim.temp - sim.target) < .05) { sim.temp = sim.target; sim.held += dt; }
     } else {
-      sim.temp += (outside - sim.temp) * (1 - Math.exp(-dt * .05));
+      sim.temp += (OUTSIDE - sim.temp) * (1 - Math.exp(-dt * .08));
+      if (OUTSIDE - sim.temp < .05) sim.temp = OUTSIDE;
     }
     louver += ((sim.on ? 1 : 0) - louver) * (1 - Math.exp(-dt * 4));
+    const c = comfort();
+    // once the room has held its temperature for a few seconds, the airflow eases off and the loop stops
+    const blowing = sim.on && !reduced && sim.held < 6;
 
     ctx.clearRect(0, 0, W, H);
-    if (sim.on && !reduced) {
+    drawSunPatch(c);
+    drawWindow(c);
+    drawBed();
+    if (blowing) {
       budget += dt * (40 + sim.fan * 55);
       const n = Math.floor(budget); budget -= n; spawn(n);
     }
@@ -544,8 +673,10 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
 
     uiTimer += dt;
     if (uiTimer > .1) { uiTimer = 0; updateUI(); }
-    const settled = !sim.on ? Math.abs(sim.temp - outside) < .05 && parts.length === 0 : sim.temp === sim.target && reduced;
-    if (visible && !settled) raf = requestAnimationFrame(frame);
+    const still = sim.on ? sim.temp === sim.target && !blowing && Math.abs(1 - louver) < .01
+                         : sim.temp === OUTSIDE && Math.abs(louver) < .01;
+    if (visible && !(still && parts.length === 0)) raf = requestAnimationFrame(frame);
+    else updateUI();
   }
   function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: .01 }).observe(hero);
@@ -554,9 +685,11 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   function updateUI() {
     const t = Math.round(sim.temp);
     $('temp').textContent = t;
-    $('temp-pill').setAttribute('aria-label', `Room temperature ${t} degrees`);
-    $('status').textContent = !sim.on ? 'Air con off' : (t <= sim.target ? 'Nice and cool' : 'Cooling…');
-    heat = Math.max(0, Math.min(1, (31 - sim.temp) / 15));
+    $('temp-pill').setAttribute('aria-label', `Demo room temperature ${t} degrees`);
+    $('status').textContent = sim.on
+      ? (t <= sim.target ? 'Your room. Your temperature.' : 'Cooling…')
+      : (t >= OUTSIDE ? 'Hot room. Tap “Cool this room”.' : 'Air con off. Warming up…');
+    heat = comfort();
     applyScroll();
   }
 
@@ -581,7 +714,7 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgb(255 25
   }
   function applyScroll() {
     const mobile = innerWidth <= 900;
-    const cool = Math.max(heat * .45, mobile ? 0 : smooth(.05, .8, pNow));
+    const cool = Math.max(smooth(.15, .85, heat) * .95, mobile ? 0 : smooth(.05, .8, pNow));
     hero.style.setProperty('--cool', cool.toFixed(4));
     hero.style.setProperty('--intro', mobile ? 1 : (1 - smooth(.02, .45, pNow)).toFixed(4));
   }
